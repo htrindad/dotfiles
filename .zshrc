@@ -100,6 +100,7 @@ alias psv='gcl https://github.com/o-reo/push_swap_visualizer psv && cd psv && mk
 alias pst='gcl https://github.com/LeoFu9487/push_swap_tester'
 alias gimp='/var/lib/flatpak/exports/bin/org.gimp.GIMP'
 alias irclaude='~/Documents/IRC/; claude'
+alias crispy-doom='crispy-doom -file ~/crispy-doom/wads/vsmooth.wad'
 
 # export MANPATH="/usr/local/man:$MANPATH"
 
@@ -128,9 +129,10 @@ alias irclaude='~/Documents/IRC/; claude'
 export USER=htrindad
 export MAIL=htrindad@student.42lisboa.com
 
-export PATH=$PATH:$HOME/usr/bin:$HOME/.local/go/bin:$HOME/usr/bin:$HOME/.local/bin:$HOME/goinfre/.local/bin
+export PATH=$PATH:$HOME/usr/bin:$HOME/.local/go/bin:$HOME/usr/bin:$HOME/.local/bin:/bin:/usr/bin:/usr/bin:$HOME/bin
 export PYTHONPATH="$HOME/.local/lib/python3.10/site-packages:$PYTHONPATH"
-export CLAUDE_CONFIG_DIR="/goinfre/$USER/.claude"
+export EDITOR=vim
+export SUDO_EDITOR=vim
 
 alias mstest="bash /home/htrindad/42_minishell_tester/tester.sh"
 

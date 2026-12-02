@@ -6,7 +6,7 @@
   "desert.vim": { "branch": "master", "commit": "714a139fdeefcd5fd3a22b0704f8871a018b8af3" },
   "friendly-snippets": { "branch": "main", "commit": "6cd7280adead7f586db6fccbd15d2cac7e2188b9" },
   "komau.vim": { "branch": "master", "commit": "52c193bb912b782ebe3c348e38e81f15458b500d" },
-  "lazy.nvim": { "branch": "main", "commit": "306a05526ada86a7b30af95c5cc81ffba93fef97" },
+  "lazy.nvim": { "branch": "main", "commit": "85c7ff3711b730b4030d03144f6db6375044ae82" },
   "leaf.nvim": { "branch": "main", "commit": "847011cc5d94fab50577d93afafccba82f217b01" },
   "mason-lspconfig.nvim": { "branch": "main", "commit": "0a695750d747db1e7e70bcf0267ef8951c95fc83" },
   "mason.nvim": { "branch": "main", "commit": "16ba83bfc8a25f52bb545134f5bee082b195c460" },

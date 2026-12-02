@@ -1,0 +1,134 @@
+// ~/.config/waybar/config.jsonc
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 35,
+    "spacing": 4,
+
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-center": ["sway/window"],
+    "modules-right": [
+        "pulseaudio",
+        "bluetooth",
+        "network",
+        "cpu",
+        "temperature",
+        "battery",
+        "clock",
+        "tray"
+    ],
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+	"format": "{icon}",
+    	"format-icons": {
+		"1": "󰈹 ",
+		"2": " ",
+		"3": "3",
+		"4": "4",
+		"5": "5",
+		"6": "6",
+		"7": "7",
+		"8": "8",
+		"9": "9",
+		"10": "10",
+		"urgent": "",
+		"default": ""
+	}
+    },
+
+    "sway/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+
+    "sway/window": {
+	"format": "{title}",
+	"icon": "true",
+        "max-length": 50,
+        "tooltip": false,
+	"rewrite": {
+		"(.*) — Mozilla Firefox": "󰈹 $1",
+		"(.*) — Discord": " $1",
+		"(.*) — Neovim": " $1"
+	},
+	"max-length": 50
+    },
+
+    // ── MIXER ────────────────────────────────────────────────────────────
+    // Scroll to change volume, click to mute, right-click opens pavucontrol.
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 muted",
+        "format-bluetooth": "{icon}󰂯 {volume}%",
+        "format-bluetooth-muted": "󰝟󰂯",
+        "format-icons": {
+            "headphone": "󰋋",
+            "headset": "󰋎",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "scroll-step": 5,
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "tooltip-format": "{desc}"
+    },
+
+    // ── BLUETOOTH ────────────────────────────────────────────────────────
+    // Click opens blueman-manager.
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱 {num_connections}",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+
+    // ── WIFI ─────────────────────────────────────────────────────────────
+    // Click opens nmtui in a terminal; right-click the GUI editor.
+    "network": {
+        "format-wifi": "󰖩 {essid}",
+        "format-ethernet": "󰈀 wired",
+        "format-linked": "󰈀 no IP",
+        "format-disconnected": "󰖪 offline",
+        "tooltip-format-wifi": "{essid}\n{signalStrength}%  {ipaddr}\n↓{bandwidthDownBits} ↑{bandwidthUpBits}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+        "on-click": "alacritty -e nmtui",
+        "on-click-right": "nm-connection-editor",
+        "interval": 5
+    },
+
+    "cpu": {
+        "format": "󰻠 {usage}%",
+        "interval": 3,
+        "on-click": "alacritty -e btop"
+    },
+
+    "temperature": {
+        "critical-threshold": 85,
+        "format": "{temperatureC}°C",
+        "format-critical": " {temperatureC}°C",
+        "interval": 5
+    },
+
+    "battery": {
+        "states": { "warning": 25, "critical": 10 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}\n{power}W"
+    },
+
+    "clock": {
+        "format": "󰅐 {:%H:%M}",
+        "format-alt": "󰃭 {:%a %d %b %Y}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "tray": {
+        "icon-size": 32,
+        "spacing": 8
+    }
+}

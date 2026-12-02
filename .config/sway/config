@@ -21,23 +21,23 @@ font pango:CodeNewRoman Nerd Font Mono 11
 
 # Start XDG autostart .desktop files using dex. See also
 # https://wiki.archlinux.org/index.php/XDG_Autostart
-exec --no-startup-id dex --autostart --environment i3
+#exec --no-startup-id dex --autostart --environment i3
 
 # The combination of xss-lock, nm-applet and pactl is a popular choice, so
 # they are included here as an example. Modify as you see fit.
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+#exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
 exec --no-startup-id nm-applet
 
 # startup
-exec --no-startup-id picom -b
-exec --no-startup-id feh --bg-fill /home/htrindad/Pictures/Wallpapers/pj.jpg
-exec --no-startup-id xrandr --output Virtual-1 --mode 1920x1080
+#exec --no-startup-id picom -b
+#exec --no-startup-id feh --bg-fill /home/htrindad/Pictures/Wallpapers/pj.jpg
+#exec --no-startup-id xrandr --output Virtual-1 --mode 1920x1080
 
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
@@ -47,14 +47,17 @@ bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ to
 bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 
 # Use Mouse+$mod to drag floating windows to their wanted position
-floating_modifier $mod
+#floating_modifier $mod
+floating_modifier $mod normal
 
 # move tiling windows via drag & drop by left-clicking into the title bar,
 # or left-clicking anywhere into the window while holding the floating modifier.
-tiling_drag modifier titlebar
+#tiling_drag modifier titlebar
+tiling_drag enable
 
 # start a terminal
 bindsym $mod+Return exec alacritty
+bindsym $mod+c exec discord
 
 # run firefox
 bindsym $mod+F2 exec firefox
@@ -62,13 +65,17 @@ bindsym $mod+F2 exec firefox
 bindsym $mod+Shift+q kill
 
 # lock interface
-bindsym $mod+Shift+l exec i3lock
+#bindsym $mod+Shift+l exec i3lock
+bindsym $mod+Shift+l exec swaylock -c 182230
 
 # shutdown
-bindsym $mod+Shift+0 exec shutdown now
+#bindsym $mod+Shift+0 exec shutdown now
+bindsym $mod+Shift+0 exec systemctl poweroff
+bindsym $mod+Shift+r exec systemctl reboot
 
 # start dmenu (a program launcher)
-bindsym $mod+d exec --no-startup-id dmenu_run
+#bindsym $mod+d exec --no-startup-id dmenu_run
+bindsym $mod+d exec --no-startup-id wofi --show drun
 # A more modern dmenu replacement is rofi:
 # bindcode $mod+40 exec "rofi -modi drun,run -show drun"
 # There also is i3-dmenu-desktop which only displays applications shipping a
@@ -151,23 +158,24 @@ bindsym $mod+9 workspace number $ws9
 bindsym $mod+0 workspace number $ws10
 
 # move focused container to workspace
-bindsym $mod+Shift+1 move container to workspace number $ws1
-bindsym $mod+Shift+2 move container to workspace number $ws2
-bindsym $mod+Shift+3 move container to workspace number $ws3
-bindsym $mod+Shift+4 move container to workspace number $ws4
-bindsym $mod+Shift+5 move container to workspace number $ws5
-bindsym $mod+Shift+6 move container to workspace number $ws6
-bindsym $mod+Shift+7 move container to workspace number $ws7
-bindsym $mod+Shift+8 move container to workspace number $ws8
-bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+1 move container to workspace number $ws1; workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2; workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3; workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4; workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5; workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6; workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7; workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8; workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9; workspace number $ws9
 #bindsym $mod+Shift+0 move container to workspace number $ws10
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
-bindsym $mod+Shift+r restart
+#bindsym $mod+Shift+r restart
 # exit i3 (logs you out of your X session)
-bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
+#bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
+bindsym $mod+Shift+e exec ~/.local/bin/sway-exit
 
 # resize window (you can also use the mouse for that)
 mode "resize" {
@@ -199,9 +207,64 @@ bindsym $mod+r mode "resize"
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
 bar {
-        status_command i3status
+        swaybar_command waybar
+	position bottom
 }
 
 gaps inner 7
 gaps outer 7
-for_window [class="^.*"] border pixel 1
+#for_window [class="^.*"] border pixel 1
+
+input type:keyboard {
+    xkb_layout "us"
+    xkb_numlock enabled
+}
+
+input type:touchpad {
+    tap enabled
+    dwt enabled
+    tap_button_map lrm
+    middle_emulation disabled
+}
+
+# Disable the PRIMARY selection so middle-click no longer pastes
+primary_selection disabled
+
+output * bg /home/htrindad/Pictures/wallpapers/bg.png fill
+
+exec swayidle -w \
+    timeout 300 'swaylock -f -c 182230' \
+    timeout 600 'swaymsg "output * power off"' \
+       resume 'swaymsg "output * power on"' \
+    before-sleep 'swaylock -f -c 182230'
+
+default_border pixel 1
+default_floating_border pixel 1
+
+bindsym XF86MonBrightnessUp exec brightnessctl set +10%
+bindsym XF86MonBrightnessDown exec brightnessctl set 10%-
+bindsym XF86Launch3 exec asusctl profile next && notify-send "Profile" "$(asusctl profile get)"
+bindsym $mod+p exec asusctl profile next && notify-send "Profile: $(asusctl profile get)"
+exec mako
+exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DISPLAY
+exec hash dbus-update-activation-environment 2>/dev/null && dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DISPLAY
+
+bindsym Print exec grim - | wl-copy
+bindsym $mod+Print exec grim -g "$(slurp)" - | wl-copy
+bindsym XF86Launch4 exec asusctl aura effect --next-mode
+bindsym $mod+Shift+semicolon exec rofi -show emoji
+#exec_always pkill waybar; waybar
+
+# swayfx only
+
+corner_radius 8
+blur enable
+blur_passes 2
+blur_radius 3
+shadows enable
+default_dim_inactive 0.1
+layer_effects "waybar" blur enable
+animation_duration_ms 250
+for_window [app_id="firefox"] inhibit_idle fullscreen
+for_window [app_id="Brave-browser"] inhibit_idle fullscreen
+#for_window [app_id="mpv"] inhibit_idle visible

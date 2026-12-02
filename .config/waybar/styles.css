@@ -1,0 +1,117 @@
+/* ~/.config/waybar/style.css
+ * Palette lifted from your tmux config (Patrick Jane). */
+
+@define-color bg        #182230;
+@define-color surface   #2a3645;
+@define-color overlay   #5a6675;
+@define-color red       #cf5b56;
+@define-color maroon    #c98a86;
+@define-color peach     #e3a86a;
+@define-color yellow    #e8c35a;
+@define-color green     #93b070;
+@define-color blue      #6aa3da;
+@define-color mauve     #9b8fd1;
+@define-color pink      #d99fb0;
+@define-color rosewater #efe9da;
+
+* {
+    font-family: "CodeNewRoman Nerd Font", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: alpha(@bg, 0.85);
+    color: @rosewater;
+}
+
+/* Workspaces ─────────────────────────────────────────────────────────── */
+#workspaces button {
+    padding: 0 10px;
+    color: @overlay;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.visible {
+    color: @rosewater;
+}
+
+#workspaces button.focused {
+    color: @bg;
+    background: @peach;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    color: @bg;
+    background: @red;
+}
+
+#workspaces button:hover {
+    background: @surface;
+    color: @rosewater;
+}
+
+#mode {
+    color: @yellow;
+    padding: 0 10px;
+}
+
+#window {
+    color: @overlay;
+}
+
+/* Right-side modules ─────────────────────────────────────────────────── */
+#pulseaudio,
+#bluetooth,
+#network,
+#cpu,
+#temperature,
+#battery,
+#clock,
+#tray {
+    padding: 0 10px;
+    margin: 0 1px;
+}
+
+#pulseaudio    { color: @green;  }
+#bluetooth     { color: @blue;   }
+#network       { color: @mauve;  }
+#cpu           { color: @maroon; }
+#temperature   { color: @peach;  }
+#battery       { color: @pink;   }
+#clock         { color: @blue;   }
+
+/* States ─────────────────────────────────────────────────────────────── */
+#pulseaudio.muted,
+#bluetooth.disabled,
+#bluetooth.off {
+    color: @overlay;
+}
+
+#network.disconnected {
+    color: @red;
+}
+
+#temperature.critical,
+#battery.critical {
+    color: @red;
+    font-weight: bold;
+}
+
+#battery.warning {
+    color: @yellow;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @green;
+}
+
+#tray menu {
+    background: @bg;
+    color: @rosewater;
+}
