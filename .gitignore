@@ -1,0 +1,30 @@
+# Apps whose ~/.config folders hold binaries, caches or profiles, not config
+.config/discord/
+.config/vesktop/
+.config/Electron/
+.config/BraveSoftware/
+.config/google-chrome/
+.config/chromium/
+.config/mozilla/
+.config/Code/
+.config/Code - OSS/
+.config/VSCodium/
+.config/Slack/
+.config/spotify/
+.config/obsidian/
+.config/libreoffice/
+.config/steam/
+.config/yay/
+
+# Secrets and machine-specific state
+.config/pulse/cookie
+.config/ckb-next/ckb-next_backup_*.conf
+
+# Generic caches and logs
+.cache/
+**/Cache/
+**/GPUCache/
+**/Code Cache/
+.oh-my-zsh/cache/
+.oh-my-zsh/log/
+*.log
